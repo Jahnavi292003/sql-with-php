@@ -1,0 +1,19 @@
+<form method="POST" action="form.php">
+  <h3>Master Table</h3>
+  <label for="master_id">Master ID (for update, leave blank to insert):</label>
+  <input type="text" name="master_id" id="master_id" />
+  <label for="name">Name:</label>
+  <input type="text" name="name" id="name" required />
+  <label for="description">Description:</label>
+  <input type="text" name="description" id="description" required />
+  
+  <h3>Transaction Table</h3>
+  <label for="transaction_id">Transaction ID (for update, leave blank to insert):</label>
+  <input type="text" name="transaction_id" id="transaction_id" />
+  <label for="amount">Amount:</label>
+  <input type="number" name="amount" id="amount" required step="0.01" />
+  <label for="date">Date:</label>
+  <input type="date" name="date" id="date" required />
+  
+  <button type="submit">Submit</button>
+</form>

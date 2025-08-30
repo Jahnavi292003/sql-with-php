@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Editable Table Cell</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  td.editable { cursor: pointer; background-color: #f0f0f0; }
+  input.editInput { width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+
+<table id="editableTable" border="1" cellpadding="5">
+  <thead>
+    <tr><th>ID</th><th>Name</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td class="editable">Alice</td></tr>
+    <tr><td>2</td><td class="editable">Bob</td></tr>
+  </tbody>
+</table>
+
+<script>
+$(document).ready(function() {
+  $('#editableTable').on('click', 'td.editable', function() {
+    var td = $(this);
+    if(td.find('input').length > 0) return; // Already editing
+
+    var currentText = td.text();
+    var input = $('<input type="text" class="editInput">').val(currentText);
+    td.html(input);
+    input.focus();
+
+    input.blur(function() {
+      var newText = $(this).val();
+      td.text(newText);
+      // Optionally, AJAX update to server here
+    });
+
+    input.keypress(function(e) {
+      if(e.which == 13) { // Enter key
+        input.blur();
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
